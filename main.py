@@ -37,6 +37,7 @@ class MyGame(arcade.Window):
     def __init__(self, width, height, title, gravity):
         super().__init__(width, height, title)
         self.background = arcade.load_texture("images/backgrounds/svinik_bg.jpg")
+        self.time_passed = 0
         self.score = 0
         self.player = None
         self.gravity = gravity
@@ -95,7 +96,10 @@ class MyGame(arcade.Window):
         self.batch.draw()
 
     def on_update(self, delta_time):
-        self.score_text.text = f"Score: {self.score + delta_time}"
+        self.time_passed += delta_time
+        if self.time_passed - self.score * 2 > 2:
+            self.score += 1
+            self.score_text.text = f"Score: {self.score}"
         if self.started and not self.lost:
             if self.player.bottom < 0 or self.player.top > HEIGHT:
                 self.game_over()
